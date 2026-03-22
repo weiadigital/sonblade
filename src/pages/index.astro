@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CTAWhatsApp from '../components/CTAWhatsApp.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+const servicios = [
+  { nombre: "Corte", precio: 150 },
+  { nombre: "Barba", precio: 100 },
+  { nombre: "Corte y ceja", precio: 180 },
+  { nombre: "Corte y barba", precio: 250 },
+  { nombre: "Corte y barba en ritual", precio: 270 },
+];
+const faqs = [
+  { pregunta: "¿Necesito cita previa?", respuesta: "No es necesario, atendemos por orden de llegada. Sin embargo, puedes escribirnos por WhatsApp para apartar tu lugar." },
+  { pregunta: "¿Cuál es su horario?", respuesta: "Lunes y miércoles a domingo de 10:00 a 21:00. Martes de 12:30 a 21:00." },
+  { pregunta: "¿Dónde están ubicados?", respuesta: "Efeso 2, Lomas Estrella 2da Sección, Iztapalapa, CDMX. A unas cuadras del Metro Constitución de 1917." },
+  { pregunta: "¿Aceptan tarjeta?", respuesta: "Aceptamos efectivo y transferencia. Consulta disponibilidad de pago con tarjeta directamente en la barbería." },
+];
+---
+<BaseLayout
+  title="Sonblade Barbería — Iztapalapa, CDMX"
+  description="Barbería de confianza en Iztapalapa. Cortes clásicos y modernos desde $150. Lunes a domingo. WhatsApp: 5533098072."
+>
+  <!-- HERO -->
+  <section
+    class="min-h-screen flex flex-col items-center justify-center text-center px-4 py-20"
+    style="background-color: var(--token-primary);"
+  >
+    <p class="text-sm font-semibold uppercase tracking-widest mb-4 opacity-75" style="color: var(--token-surface);">
+      Iztapalapa, CDMX
+    </p>
+    <h1 class="text-5xl sm:text-7xl font-bold mb-6 leading-none" style="color: var(--token-surface);">
+      SONBLADE
+    </h1>
+    <p class="text-xl sm:text-2xl mb-8 max-w-md opacity-90" style="color: var(--token-surface);">
+      Barbería de confianza. Cortes clásicos y modernos.
+    </p>
+    <a
+      href="https://api.whatsapp.com/send?phone=525533098072&text=Hola%2C%20quiero%20agendar%20un%20corte%20(ref%3Awebsite)"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="px-8 py-4 rounded-lg text-lg font-bold transition-colors hover:opacity-90"
+      style="background-color: var(--token-cta); color: white;"
+    >
+      Agendar por WhatsApp
+    </a>
+  </section>
+  <!-- SERVICIOS -->
+  <section class="py-16 px-4 max-w-2xl mx-auto w-full">
+    <h2 class="text-3xl font-bold text-center mb-10" style="color: var(--token-text);">
+      Servicios y Precios
+    </h2>
+    <ul class="space-y-3">
+      {servicios.map((s) => (
+        <li class="flex justify-between items-center py-4 px-6 rounded-lg" style="background-color: white; border: 1px solid oklch(90% 0.005 250);">
+          <span class="font-semibold text-lg" style="color: var(--token-text);">{s.nombre}</span>
+          <span class="text-xl font-bold" style="color: var(--token-primary);">${s.precio}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="text-center mt-6 text-sm opacity-60" style="color: var(--token-text);">
+      Precios en pesos mexicanos. Sujetos a cambio sin previo aviso.
+    </p>
+  </section>
+  <!-- HORARIO -->
+  <section class="py-16 px-4" style="background-color: var(--token-primary);">
+    <div class="max-w-md mx-auto text-center">
+      <h2 class="text-3xl font-bold mb-8" style="color: var(--token-surface);">Horario</h2>
+      <ul class="space-y-2 text-lg" style="color: var(--token-surface);">
+        <li class="flex justify-between"><span>Lunes</span><span>10:00 – 21:00</span></li>
+        <li class="flex justify-between opacity-60"><span>Martes</span><span>12:30 – 21:00</span></li>
+        <li class="flex justify-between"><span>Miércoles</span><span>10:00 – 21:00</span></li>
+        <li class="flex justify-between"><span>Jueves</span><span>10:00 – 21:00</span></li>
+        <li class="flex justify-between"><span>Viernes</span><span>10:00 – 21:00</span></li>
+        <li class="flex justify-between"><span>Sábado</span><span>10:00 – 21:00</span></li>
+        <li class="flex justify-between"><span>Domingo</span><span>10:00 – 21:00</span></li>
+      </ul>
+    </div>
+  </section>
+  <!-- FAQ -->
+  <FAQAccordion preguntas={faqs} />
+  <!-- CONTACTO -->
+  <section class="py-16 px-4 text-center">
+    <h2 class="text-3xl font-bold mb-4" style="color: var(--token-text);">¿Listo para tu corte?</h2>
+    <p class="mb-8 opacity-75" style="color: var(--token-text);">Escríbenos y apartamos tu lugar.</p>
+    <a
+      href="https://api.whatsapp.com/send?phone=525533098072&text=Hola%2C%20quiero%20agendar%20un%20corte%20(ref%3Awebsite)"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="px-8 py-4 rounded-lg text-lg font-bold transition-colors hover:opacity-90"
+      style="background-color: var(--token-cta); color: white;"
+    >
+      Escribir por WhatsApp
+    </a>
+  </section>
+  <!-- FOOTER -->
+  <Footer
+    negocio="Sonblade Barbería"
+    direccion="Efeso 2, Lomas Estrella 2da Sección, Iztapalapa, 09890, CDMX"
+    telefono="55 3309 8072"
+  />
+  <!-- FLOTANTES -->
+  <CTAWhatsApp telefono="5533098072" />
+  <CookieConsent />
+</BaseLayout>

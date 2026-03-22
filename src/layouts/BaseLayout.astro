@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const siteUrl = Astro.site?.toString() || Astro.url.origin;
+---
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <!-- Fuentes Google (Oswald + Source Sans 3) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap"
+    />
+    <!-- OG Tags -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={siteUrl} />
+    <!-- Schema.org LocalBusiness -->
+    <script type="application/ld+json">
+      {JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "HairSalon",
+        "name": "Sonblade Barbería",
+        "description": "Barbería de confianza en Iztapalapa, CDMX. Cortes clásicos y modernos.",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Efeso 2, Lomas Estrella 2da Sección",
+          "addressLocality": "Iztapalapa",
+          "addressRegion": "CDMX",
+          "postalCode": "09890",
+          "addressCountry": "MX"
+        },
+        "telephone": "+525533098072",
+        "openingHours": [
+          "Mo 10:00-21:00",
+          "Tu 12:30-21:00",
+          "We 10:00-21:00",
+          "Th 10:00-21:00",
+          "Fr 10:00-21:00",
+          "Sa 10:00-21:00",
+          "Su 10:00-21:00"
+        ]
+      })}
+    </script>
+  </head>
+  <body class="antialiased min-h-screen flex flex-col">
+    <slot />
+  </body>
+</html>

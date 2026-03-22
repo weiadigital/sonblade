@@ -1,0 +1,48 @@
+---
+---
+<div
+  id="cookie-banner"
+  class="fixed bottom-0 left-0 w-full z-40 p-4 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm translate-y-full transition-transform duration-300"
+  style="background-color: var(--token-text); color: var(--token-surface);"
+>
+  <p class="text-center sm:text-left">
+    Usamos cookies analíticas para mejorar tu experiencia. Al aceptar, confirmas que leíste nuestro
+    <a href="/aviso-de-privacidad" style="color: var(--token-cta);" class="underline">
+      Aviso de Privacidad
+    </a>.
+  </p>
+  <div class="flex gap-2 shrink-0">
+    <button
+      id="btn-reject"
+      class="px-4 py-2 rounded border border-white/30 hover:bg-white/10 transition-colors"
+    >
+      Solo necesarias
+    </button>
+    <button
+      id="btn-accept"
+      class="px-4 py-2 rounded font-bold transition-colors"
+      style="background-color: var(--token-cta); color: white;"
+    >
+      Aceptar todas
+    </button>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var banner = document.getElementById('cookie-banner');
+    var consent = localStorage.getItem('weia_cookie_consent');
+    if (!consent) {
+      setTimeout(function () {
+        banner.classList.remove('translate-y-full');
+      }, 1500);
+    }
+    document.getElementById('btn-accept').addEventListener('click', function () {
+      localStorage.setItem('weia_cookie_consent', 'all');
+      banner.classList.add('translate-y-full');
+    });
+    document.getElementById('btn-reject').addEventListener('click', function () {
+      localStorage.setItem('weia_cookie_consent', 'necessary');
+      banner.classList.add('translate-y-full');
+    });
+  })();
+</script>
